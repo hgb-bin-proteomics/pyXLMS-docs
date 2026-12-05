@@ -29,10 +29,5 @@
 		"pagefind": "^1.6.0",
 		"patch-package": "^8.0.1"
 	},
-	"pnpm": {
-		"patchedDependencies": {
-			"nextra-theme-docs@4.6.1": "patches/nextra-theme-docs@4.6.1.patch"
-		}
-	},
-	"packageManager": "pnpm@9.6.0"
+	"packageManager": "pnpm@12.26.0"
 }
