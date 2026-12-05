@@ -17,7 +17,7 @@ const navbar = (
   <Navbar
     logo={
       <>
-        <img src="/logo.png" width="48" height="48" style={{padding: '0px 10px 0px 0px'}}/>
+        <img src={`${process.env.NEXT_PUBLIC_BASE_PATH}/logo.png`} width="48" height="48" style={{padding: '0px 10px 0px 0px'}}/>
         <h1>pyXLMS</h1>
       </>
     }

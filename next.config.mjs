@@ -3,6 +3,8 @@ import nextra from 'nextra'
 // Set up Nextra with its configuration
 const withNextra = nextra({
   // ... Add Nextra-specific options here
+  // https://nextra.site/api/nextraconfig
+  staticImage: true,
 })
 
 const isGitHubPages = process.env.DEPLOY_TARGET === 'github-pages'
@@ -20,5 +22,8 @@ export default withNextra({
       distDir: 'out',
       }
     : {}
-  )
+  ),
+  env: {
+    NEXT_PUBLIC_BASE_PATH: isGitHubPages ? process.env.PAGES_BASE_PATH : '',
+  }
 })
