@@ -33,5 +33,6 @@
 		"patchedDependencies": {
 			"nextra-theme-docs@4.6.1": "patches/nextra-theme-docs@4.6.1.patch"
 		}
-	}
+	},
+	"packageManager": "pnpm@9.6.0"
 }
