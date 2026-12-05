@@ -64,6 +64,7 @@ jobs:
       - name: Build with Next.js
         run: pnpm run build
         env:
+          DEPLOY_TARGET: github-pages
           PAGES_BASE_PATH: ${{ steps.setup_pages.outputs.base_path }}
 
       - name: Upload artifact
