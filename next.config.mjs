@@ -4,14 +4,21 @@ import nextra from 'nextra'
 const withNextra = nextra({
   // ... Add Nextra-specific options here
 })
+
+const isGitHubPages = process.env.DEPLOY_TARGET === 'github-pages'
  
 // Export the final Next.js config with Nextra included
 export default withNextra({
   // ... Add regular Next.js options here
-  // Static Export -> see https://nextjs.org/docs/app/getting-started/deploying#static-export
-  basePath: process.env.PAGES_BASE_PATH,
-  assetPrefix: 'https://michabirklbauer.github.io/pyXLMS-docs',
-  images: { unoptimized: true },
-  output: 'export',
-  distDir: 'out',
+  ...(isGitHubPages
+    ? {
+      // Static Export -> see https://nextjs.org/docs/app/getting-started/deploying#static-export
+      basePath: process.env.PAGES_BASE_PATH,
+      assetPrefix: 'https://michabirklbauer.github.io/pyXLMS-docs',
+      images: { unoptimized: true },
+      output: 'export',
+      distDir: 'out',
+      }
+    : {}
+  )
 })
